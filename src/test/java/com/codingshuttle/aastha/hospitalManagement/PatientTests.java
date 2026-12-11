@@ -15,8 +15,11 @@ public class PatientTests {
     private PatientRepository patientRepository;
     @Test
     public void testPatientRepository(){
-        List<Patient> patientList=patientRepository.findByBirthDateOrEmail(LocalDate.of(2002,12,6),"aastha@gmail.com");
-
-         System.out.println(patientList);
+        List<Patient> patientList=patientRepository.findByName("aastha");
+for(Patient patient:patientList)
+         System.out.println(patient);
     }
+
+    int rowsUpdated=patientRepository.updateNameWithId("Aastha",1L);
+    System.out.println(rowsUpdated);
 }
