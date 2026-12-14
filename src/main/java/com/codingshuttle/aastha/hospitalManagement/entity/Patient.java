@@ -1,9 +1,6 @@
 package com.codingshuttle.aastha.hospitalManagement.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.ToString;
 
 import java.time.LocalDate;
@@ -19,4 +16,7 @@ public class Patient {
     private LocalDate birthDate;
     private String email;
     private String gender;
+    @OneToOne
+    @JoinColumn(name = "patient_insurance_id",nullable = false)
+    private Insurance insurance;
 }
