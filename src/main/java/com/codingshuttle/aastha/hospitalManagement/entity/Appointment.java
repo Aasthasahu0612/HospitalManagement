@@ -23,7 +23,7 @@ public class Appointment {
     @Column(length=500)
     private String reason;
 
-    @ManyToOne
+    @ManyToOne //many to one
     @JoinColumn(name="patient_id",nullable = false)
     private Patient patient;
 }
